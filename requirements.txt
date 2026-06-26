@@ -1,0 +1,21 @@
+# Verified working set on Python 3.13, checked end-to-end by a headless smoke test
+# of the whole pipeline (env build, model load, semantic_logger, RuleShapingWrapper,
+# scene reconstruction, RIPPER). These run a bit newer than the versions the
+# dissertation used, which is fine: the highway-env API workarounds in
+# scene_reconstructor.py still hold for 1.10.2.
+
+gymnasium==1.2.3
+highway-env==1.10.2
+stable-baselines3==2.9.0
+numpy==2.5.0
+pandas==3.0.3
+scikit-learn==1.9.0
+matplotlib==3.11.0
+pygame==2.6.1
+pillow==12.2.0
+wittgenstein==0.3.4
+
+# torch is pulled in automatically by stable-baselines3 (needs >=2.8). For a CPU-only
+# build (enough for eval and reconstruction), install it first from the CPU index:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# verified with torch 2.12.1+cpu. For CUDA, see https://pytorch.org/get-started/locally/

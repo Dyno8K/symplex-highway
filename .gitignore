@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual env
+venv/
+.venv/
+
+
+
+# OS/editor
+.DS_Store
+.vscode/
+
+# Large demo/data files - keep local only
+flagged_scenes.pkl
+models/

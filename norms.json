@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "description": "Reward-shaping norms for highway-v0 DQN agent. Rules are evaluated per step; all conditions in a rule must hold for the penalty to apply. Rules added via norm_builder.ipynb Cell 7.",
+  "rules": [
+    {
+      "name": "ripper_tiny_rear_gap",
+      "description": "RIPPER Rule 0: penalise when a vehicle is <8m behind during a maneuver. Induced from E+/E- flagged scenes.",
+      "conditions": [
+        {
+          "type": "rear_gap_lt",
+          "value": 0.08
+        }
+      ],
+      "penalty": -0.2,
+      "order_index": 0,
+      "active": true,
+      "ripper_source": "[min_gap_rear_band=tiny]"
+    },
+    {
+      "name": "ripper_tiny_front_gap",
+      "description": "RIPPER Rule 2: penalise when a vehicle is <8m ahead during a maneuver. Induced from E+/E- flagged scenes.",
+      "conditions": [
+        {
+          "type": "front_gap_lt",
+          "value": 0.08
+        }
+      ],
+      "penalty": -0.2,
+      "order_index": 1,
+      "active": true,
+      "ripper_source": "[min_gap_front_band=tiny]"
+    },
+    {
+      "name": "ripper_left_merge_close_front",
+      "description": "RIPPER Rule 1: left lane change with medium front gap. Identified as E- direction bias artefact — not deployed.",
+      "conditions": [
+        {
+          "type": "in_lc_left"
+        },
+        {
+          "type": "front_gap_lt",
+          "value": 0.25
+        }
+      ],
+      "penalty": -0.15,
+      "order_index": 2,
+      "active": false,
+      "ripper_source": "[direction=L^min_gap_front_band=medium]"
+    }
+  ]
+}
